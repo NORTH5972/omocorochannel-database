@@ -8,7 +8,9 @@ on:
       - "scripts/collect_youtube_performers.py"
       - "scripts/test_youtube_performer_parser.py"
       - "scripts/test_multiple_video_performers.py"
-      - "scripts/collect_youtube_playlists.py"\n      - "scripts/collect_youtube_promotions.py"\n      - "scripts/test_promotion_detector.py"
+      - "scripts/collect_youtube_playlists.py"
+      - "scripts/collect_youtube_promotions.py"
+      - "scripts/test_promotion_detector.py"
       - "index.html"
   schedule:
     - cron: "23 2 * * *"
@@ -40,7 +42,13 @@ jobs:
         run: python scripts/test_multiple_video_performers.py
       - name: Collect full channel archive and latest RSS entries
         run: python scripts/collect_youtube_videos.py
-      - name: Test promotion description detector\n        run: python scripts/test_promotion_detector.py\n      - name: Collect promotion tags from YouTube descriptions\n        env:\n          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}\n        run: python scripts/collect_youtube_promotions.py\n      - name: Collect performers from YouTube descriptions
+      - name: Test promotion description detector
+        run: python scripts/test_promotion_detector.py
+      - name: Collect promotion tags from YouTube descriptions
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/collect_youtube_promotions.py
+      - name: Collect performers from YouTube descriptions
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/collect_youtube_performers.py
@@ -68,6 +76,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/collect_youtube_videos.py
+            python scripts/collect_youtube_promotions.py
             python scripts/collect_youtube_performers.py
             python scripts/collect_youtube_playlists.py
             if git diff --quiet -- data/videos.json data/playlists.json; then
