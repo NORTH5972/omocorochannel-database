@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-from scripts.collect_youtube_promotions import detect_promotion
+# When invoked as `python scripts/test_promotion_detector.py`, Python adds
+# the scripts directory (not the repository root) to sys.path.
+from collect_youtube_promotions import detect_promotion
 
 cases = [
     ("この動画は株式会社テストの提供でお送りします。", "confirmed"),
