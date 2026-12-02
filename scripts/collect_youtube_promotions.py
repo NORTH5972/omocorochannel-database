@@ -78,7 +78,7 @@ def extract_player_response(html):
         if in_string:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 in_string = False
@@ -194,7 +194,7 @@ def main():
         else:
             none += 1
 
-    DATA.write_text(json.dumps(videos, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(videos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"PROMOTION_PLAYER_CHECKED: {len(overlays)}/{len(ids)}")
     print(f"PROMOTION_PLAYER_OVERLAY: {overlay_count}")
     print(f"PROMOTION_CONFIRMED_TOTAL: {confirmed}")
